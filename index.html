@@ -3,522 +3,1220 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CSS Grid Layout Generator</title>
+    <title>DecodeHub - 35 Cipher Decoder/Encoder</title>
     <style>
+        :root {
+            --primary: #05214A;
+            --secondary: #f0f0f0;
+            --text: #333;
+            --light: #fff;
+            --shadow: 0 2px 10px rgba(0,0,0,0.1);
+            --success: #4CAF50;
+        }
+        
         * {
-            box-sizing: border-box;
             margin: 0;
             padding: 0;
+            box-sizing: border-box;
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
         }
-
+        
         body {
-            background-color: #f5f7fa;
-            color: #333;
+            background-color: var(--light);
+            color: var(--text);
             line-height: 1.6;
-            padding: 20px;
         }
-
-        .container {
+        
+        header {
+            background-color: var(--light);
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            padding: 0.3rem;
+        }
+        
+        .header-content {
             max-width: 1200px;
             margin: 0 auto;
-        }
-
-        header {
-            text-align: center;
-            margin-bottom: 30px;
-        }
-
-        h1 {
-            color: #2c3e50;
-            margin-bottom: 10px;
-        }
-
-        .description {
-            color: #7f8c8d;
-            max-width: 700px;
-            margin: 0 auto;
-        }
-
-        .app-container {
             display: flex;
             flex-direction: column;
-            gap: 30px;
+            gap: 1rem;
+          
         }
-
+        
+        .logo {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--primary);
+            text-align: center;
+            opacity: 0;
+            transform: translateY(-20px);
+            animation: fadeIn 0.5s forwards 0.3s;
+        }
+        
+        @keyframes fadeIn {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .search-container {
+            width: 100%;
+            max-width: 600px;
+            margin: 0 auto;
+            
+        }
+        
+        #search {
+            width: 100%;
+            padding: 0rem;
+            border: 2px solid var(--primary);
+            border-radius: 4px;
+            font-size: 1rem;
+            margin:0;
+            height:2vh;
+        }
+        
+        main {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+        
+        .intro {
+            text-align: center;
+            margin-bottom: 3rem;
+            opacity: 0;
+            animation: fadeIn 0.5s forwards 0.8s;
+        }
+        
+        .intro h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+        
+        .cipher-section {
+            background-color: var(--light);
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            scroll-margin-top: 100px;
+        }
+        
+        .cipher-section h2 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--secondary);
+        }
+        
+        .cipher-section p {
+            margin-bottom: 1rem;
+        }
+        
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+        
+        textarea, input[type="text"] {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 1rem;
+            resize: vertical;
+            min-height: 100px;
+        }
+        
+        .button-group {
+            display: flex;
+            gap: 0.5rem;
+        }
+        
+        button {
+            color: var(--light);
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: background-color 0.3s;
+        }
+        
+        .decrypt-btn {
+            background-color: var(--primary);
+        }
+        
+        .decrypt-btn:hover {
+            background-color: #033068;
+        }
+        
+        .encrypt-btn {
+            background-color: var(--success);
+        }
+        
+        .encrypt-btn:hover {
+            background-color: #3e8e41;
+        }
+        
+        .output-container {
+            margin-top: 1rem;
+            padding: 1rem;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            min-height: 100px;
+            background-color: #f9f9f9;
+        }
+        
+        .copy-btn {
+            background-color: #666;
+            margin-top: 0.5rem;
+        }
+        
+        .copy-btn:hover {
+            background-color: #555;
+        }
+        
+        .braille-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 30px);
+            grid-template-rows: repeat(3, 30px);
+            gap: 5px;
+            margin: 1rem 0;
+        }
+        
+        .braille-dot {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background-color: #ddd;
+            cursor: pointer;
+        }
+        
+        .braille-dot.active {
+            background-color: var(--primary);
+        }
+        
+        .symbol-keyboard {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+            margin: 1rem 0;
+        }
+        
+        .symbol-btn {
+            padding: 0.5rem;
+            background-color: var(--secondary);
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 1.2rem;
+        }
+        
+        .symbol-btn:hover {
+            background-color: #e0e0e0;
+        }
+        
+        .typewriter {
+            border-right: 2px solid var(--primary);
+            animation: blink 0.75s step-end infinite;
+            white-space: pre;
+            overflow: hidden;
+        }
+        
+        @keyframes blink {
+            from, to { border-color: transparent }
+            50% { border-color: var(--primary); }
+        }
+        
         @media (min-width: 768px) {
-            .app-container {
+            .header-content {
+                flex-direction: row;
+                justify-content: space-between;
+                align-items: center;
+            }
+            
+            .logo {
+                text-align: left;
+            }
+            
+            .input-group {
                 flex-direction: row;
             }
             
-            .controls {
+            .input-group textarea {
                 flex: 1;
             }
-            
-            .grid-section {
-                flex: 2;
-            }
         }
-
-        .panel {
-            background: white;
-            border-radius: 8px;
-            padding: 20px;
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
-        }
-
-        .form-group {
-            margin-bottom: 15px;
-        }
-
-        label {
-            display: block;
-            margin-bottom: 5px;
-            font-weight: 500;
-            color: #2c3e50;
-        }
-
-        input[type="number"] {
-            width: 100%;
-            padding: 10px;
-            border: 1px solid #ddd;
-            border-radius: 4px;
-            font-size: 16px;
-        }
-
-        button {
-            background: #3498db;
-            color: white;
-            border: none;
-            padding: 12px 20px;
-            border-radius: 4px;
-            cursor: pointer;
-            font-size: 16px;
-            font-weight: 500;
-            transition: background 0.3s;
-            width: 100%;
-            margin-top: 10px;
-        }
-
-        button:hover {
-            background: #2980b9;
-        }
-
-        .grid-display {
-            position: relative;
-            margin-top: 20px;
-            border: 1px solid #ddd;
-            overflow: auto;
-        }
-
-        .grid-container {
-            display: grid;
-            gap: 0;
-            position: relative;
-            min-height: 400px;
-        }
-
-        .grid-cell {
-            border: 1px dashed #ddd;
-            min-height: 40px;
-            position: relative;
-        }
-
-        .axis-label {
-            position: absolute;
-            font-size: 12px;
-            color: #7f8c8d;
-            background: #f8f9fa;
-            padding: 2px 5px;
-            z-index: 1;
-        }
-
-        .col-label {
-            top: -25px;
-            left: 50%;
-            transform: translateX(-50%);
-        }
-
-        .row-label {
-            left: -40px;
-            top: 50%;
-            transform: translateY(-50%);
-        }
-
-        .grid-item {
-            position: absolute;
-            background: rgba(52, 152, 219, 0.7);
-            border: 2px solid #3498db;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: white;
-            font-weight: bold;
-            cursor: move;
-            z-index: 10;
-            overflow: hidden;
-        }
-
-        .grid-item-number {
-            font-size: 16px;
-        }
-
-        .grid-item-close {
-            position: absolute;
-            top: 2px;
-            right: 5px;
-            cursor: pointer;
-            font-size: 14px;
-            color: white;
-            font-weight: bold;
-        }
-
-        .code-output {
-            margin-top: 30px;
-        }
-
-        pre {
-            background: #2c3e50;
-            color: #ecf0f1;
-            padding: 15px;
-            border-radius: 4px;
-            overflow: auto;
-            max-height: 300px;
-            margin-top: 10px;
-            font-size: 14px;
-        }
-
-        .hidden {
-            display: none;
-        }
-
-        .color-1 { background: rgba(52, 152, 219, 0.7); border-color: #3498db; }
-        .color-2 { background: rgba(46, 204, 113, 0.7); border-color: #2ecc71; }
-        .color-3 { background: rgba(155, 89, 182, 0.7); border-color: #9b59b6; }
-        .color-4 { background: rgba(241, 196, 15, 0.7); border-color: #f1c40f; }
-        .color-5 { background: rgba(230, 126, 34, 0.7); border-color: #e67e22; }
-        .color-6 { background: rgba(231, 76, 60, 0.7); border-color: #e74c3c; }
-        .color-7 { background: rgba(26, 188, 156, 0.7); border-color: #1abc9c; }
-        .color-8 { background: rgba(149, 165, 166, 0.7); border-color: #95a5a6; }
-        .color-9 { background: rgba(52, 73, 94, 0.7); border-color: #34495e; }
-        .color-10 { background: rgba(243, 156, 18, 0.7); border-color: #f39c12; }
     </style>
 </head>
 <body>
-    <div class="container">
-        <header>
-            <h1>CSS Grid Layout Generator</h1>
-            <p class="description"> Does that grid thing that is always hard to remember</p>
-        </header>
-
-        <div class="app-container">
-            <div class="controls panel">
-                <h2>Grid Settings</h2>
-                <div class="form-group">
-                    <label for="columns">Number of Columns</label>
-                    <input type="number" id="columns" min="1" max="12" value="3">
-                </div>
-                <div class="form-group">
-                    <label for="rows">Number of Rows</label>
-                    <input type="number" id="rows" min="1" max="12" value="3">
-                </div>
-                <div class="form-group">
-                    <label for="col-gap">Column Gap (px)</label>
-                    <input type="number" id="col-gap" min="0" max="50" value="0">
-                </div>
-                <div class="form-group">
-                    <label for="row-gap">Row Gap (px)</label>
-                    <input type="number" id="row-gap" min="0" max="50" value="0">
-                </div>
-                <button id="apply-btn">Apply Settings</button>
-                <button id="show-code-btn">Show Code</button>
-                <button id="reset-btn">Reset Grid</button>
-            </div>
-
-            <div class="grid-section panel">
-                <h2>Grid Preview</h2>
-                <p>Click and drag to create grid items (max: 10)</p>
-                <div class="grid-display">
-                    <div class="grid-container" id="grid-container"></div>
-                </div>
+    <header>
+        <div class="header-content">
+            <div class="logo">De-code</div>
+            <div class="search-container">
+                <input type="text" id="search" placeholder="Search for a cipher (e.g. Morse, Caesar)...">
             </div>
         </div>
-
-        <div class="code-output panel hidden" id="code-output">
-            <h2>Generated Code</h2>
-            <div class="html-code">
-                <h3>HTML</h3>
-                <pre id="html-code"></pre>
+    </header>
+    
+    <main>
+        <section class="intro">
+            <h1>35 Cipher Decoder/Encoder Toolkit</h1>
+            <p>Explore, decode and encode messages using various historical and modern cipher systems.</p>
+        </section>
+        
+        <!-- Caesar Cipher -->
+        <section class="cipher-section" id="caesar">
+            <h2>1. Caesar Cipher</h2>
+            <p>A substitution cipher that shifts letters by a fixed number down the alphabet.</p>
+            <div class="input-group">
+                <textarea id="caesar-input" placeholder="Enter text to encode/decode..."></textarea>
+                <input type="text" id="caesar-shift" placeholder="Shift amount (e.g. 3)" value="3">
             </div>
-            <div class="css-code">
-                <h3>CSS</h3>
-                <pre id="css-code"></pre>
+            <div class="button-group">
+                <button class="decrypt-btn" onclick="decodeCaesar()">Decrypt</button>
+                <button class="encrypt-btn" onclick="encodeCaesar()">Encrypt</button>
             </div>
-        </div>
-    </div>
+            <div class="output-container" id="caesar-output"></div>
+            <button class="copy-btn" onclick="copyOutput('caesar-output')">Copy Output</button>
+        </section>
+        
+        <!-- Vigenère Cipher -->
+        <section class="cipher-section" id="vigenere">
+            <h2>2. Vigenère Cipher</h2>
+            <p>A method of encrypting alphabetic text by using a simple form of polyalphabetic substitution.</p>
+            <div class="input-group">
+                <textarea id="vigenere-input" placeholder="Enter text to encode/decode..."></textarea>
+                <input type="text" id="vigenere-key" placeholder="Key (e.g. SECRET)">
+            </div>
+            <div class="button-group">
+                <button class="decrypt-btn" onclick="decodeVigenere()">Decrypt</button>
+                <button class="encrypt-btn" onclick="encodeVigenere()">Encrypt</button>
+            </div>
+            <div class="output-container" id="vigenere-output"></div>
+            <button class="copy-btn" onclick="copyOutput('vigenere-output')">Copy Output</button>
+        </section>
+        
+        <!-- Atbash Cipher -->
+        <section class="cipher-section" id="atbash">
+            <h2>3. Atbash Cipher</h2>
+            <p>A substitution cipher where each letter is mapped to its reverse in the alphabet (A ↔ Z, B ↔ Y, etc.).</p>
+            <div class="input-group">
+                <textarea id="atbash-input" placeholder="Enter text to encode/decode..."></textarea>
+            </div>
+            <div class="button-group">
+                <button class="decrypt-btn" onclick="decodeAtbash()">Decrypt</button>
+                <button class="encrypt-btn" onclick="encodeAtbash()">Encrypt</button>
+            </div>
+            <div class="output-container" id="atbash-output"></div>
+            <button class="copy-btn" onclick="copyOutput('atbash-output')">Copy Output</button>
+        </section>
+        
+        <!-- ROT13 -->
+        <section class="cipher-section" id="rot13">
+            <h2>4. ROT13</h2>
+            <p>A special case of the Caesar cipher which uses a shift of 13.</p>
+            <div class="input-group">
+                <textarea id="rot13-input" placeholder="Enter text to encode/decode..."></textarea>
+            </div>
+            <div class="button-group">
+                <button class="decrypt-btn" onclick="decodeROT13()">Decrypt</button>
+                <button class="encrypt-btn" onclick="encodeROT13()">Encrypt</button>
+            </div>
+            <div class="output-container" id="rot13-output"></div>
+            <button class="copy-btn" onclick="copyOutput('rot13-output')">Copy Output</button>
+        </section>
+        
+        <!-- Morse Code -->
+        <section class="cipher-section" id="morse">
+            <h2>5. Morse Code</h2>
+            <p>A method used in telecommunication to encode text characters as standardized sequences of two different signal durations.</p>
+            <div class="input-group">
+                <textarea id="morse-input" placeholder="Enter text or Morse code (e.g. .... . .-.. .-.. ---)"></textarea>
+            </div>
+            <div class="button-group">
+                <button class="decrypt-btn" onclick="decodeMorse()">Decrypt</button>
+                <button class="encrypt-btn" onclick="encodeMorse()">Encrypt</button>
+            </div>
+            <div class="output-container" id="morse-output"></div>
+            <button class="copy-btn" onclick="copyOutput('morse-output')">Copy Output</button>
+        </section>
+        
+        <!-- Monoalphabetic Substitution -->
+        <section class="cipher-section" id="monoalphabetic">
+            <h2>6. Monoalphabetic Substitution</h2>
+            <p>A cipher where each letter is replaced by another fixed letter.</p>
+            <div class="input-group">
+                <textarea id="mono-input" placeholder="Enter text to encode/decode..."></textarea>
+                <input type="text" id="mono-key" placeholder="Substitution key (e.g. ZYXWVUTSRQPONMLKJIHGFEDCBA)">
+            </div>
+            <div class="button-group">
+                <button class="decrypt-btn" onclick="decodeMonoalphabetic()">Decrypt</button>
+                <button class="encrypt-btn" onclick="encodeMonoalphabetic()">Encrypt</button>
+            </div>
+            <div class="output-container" id="mono-output"></div>
+            <button class="copy-btn" onclick="copyOutput('mono-output')">Copy Output</button>
+        </section>
+        
+        <!-- Polyalphabetic Substitution -->
+        <section class="cipher-section" id="polyalphabetic">
+            <h2>7. Polyalphabetic Substitution</h2>
+            <p>A substitution using multiple substitution alphabets.</p>
+            <div class="input-group">
+                <textarea id="poly-input" placeholder="Enter text to encode/decode..."></textarea>
+                <input type="text" id="poly-key" placeholder="Key (e.g. ABC)">
+            </div>
+            <div class="button-group">
+                <button class="decrypt-btn" onclick="decodePolyalphabetic()">Decrypt</button>
+                <button class="encrypt-btn" onclick="encodePolyalphabetic()">Encrypt</button>
+            </div>
+            <div class="output-container" id="poly-output"></div>
+            <button class="copy-btn" onclick="copyOutput('poly-output')">Copy Output</button>
+        </section>
+        
+        <!-- Rail Fence Cipher -->
+        <section class="cipher-section" id="rail-fence">
+            <h2>8. Rail Fence Cipher</h2>
+            <p>A form of transposition cipher that derives its name from the way in which it is encoded.</p>
+            <div class="input-group">
+                <textarea id="rail-input" placeholder="Enter text to encode/decode..."></textarea>
+                <input type="text" id="rail-rows" placeholder="Number of rails (e.g. 3)" value="3">
+            </div>
+            <div class="button-group">
+                <button class="decrypt-btn" onclick="decodeRailFence()">Decrypt</button>
+                <button class="encrypt-btn" onclick="encodeRailFence()">Encrypt</button>
+            </div>
+            <div class="output-container" id="rail-output"></div>
+            <button class="copy-btn" onclick="copyOutput('rail-output')">Copy Output</button>
+        </section>
+        
+        <!-- Columnar Transposition -->
+        <section class="cipher-section" id="columnar">
+            <h2>9. Columnar Transposition</h2>
+            <p>A transposition cipher that rearranges the plaintext into columns.</p>
+            <div class="input-group">
+                <textarea id="columnar-input" placeholder="Enter text to encode/decode..."></textarea>
+                <input type="text" id="columnar-key" placeholder="Key (e.g. KEY)">
+            </div>
+            <div class="button-group">
+                <button class="decrypt-btn" onclick="decodeColumnar()">Decrypt</button>
+                <button class="encrypt-btn" onclick="encodeColumnar()">Encrypt</button>
+            </div>
+            <div class="output-container" id="columnar-output"></div>
+            <button class="copy-btn" onclick="copyOutput('columnar-output')">Copy Output</button>
+        </section>
+        
+        <!-- AES -->
+        <section class="cipher-section" id="aes">
+            <h2>10. AES (Advanced Encryption Standard)</h2>
+            <p>A symmetric encryption algorithm widely used across the globe.</p>
+            <div class="input-group">
+                <textarea id="aes-input" placeholder="Enter text or base64 encoded ciphertext..."></textarea>
+                <input type="text" id="aes-key" placeholder="Secret key (16/24/32 chars)">
+            </div>
+            <div class="button-group">
+                <button class="decrypt-btn" onclick="decodeAES()">Decrypt</button>
+                <button class="encrypt-btn" onclick="encodeAES()">Encrypt</button>
+            </div>
+            <div class="output-container" id="aes-output"></div>
+            <button class="copy-btn" onclick="copyOutput('aes-output')">Copy Output</button>
+        </section>
+        
+        <!-- RSA -->
+        <section class="cipher-section" id="rsa">
+            <h2>11. RSA (Rivest-Shamir-Adleman)</h2>
+            <p>An asymmetric cryptographic algorithm.</p>
+            <div class="input-group">
+                <textarea id="rsa-input" placeholder="Enter text or encrypted message..."></textarea>
+                <input type="text" id="rsa-key" placeholder="Private key (d, n)">
+            </div>
+            <div class="button-group">
+                <button class="decrypt-btn" onclick="decodeRSA()">Decrypt</button>
+                <button class="encrypt-btn" onclick="encodeRSA()">Encrypt</button>
+            </div>
+            <div class="output-container" id="rsa-output"></div>
+            <button class="copy-btn" onclick="copyOutput('rsa-output')">Copy Output</button>
+        </section>
+        
+        <!-- Braille -->
+        <section class="cipher-section" id="braille">
+            <h2>12. Braille</h2>
+            <p>A tactile writing system used by people who are visually impaired.</p>
+            <div class="input-group">
+                <textarea id="braille-input" placeholder="Enter text or Braille (e.g. ⠓⠑⠇⠇⠕)"></textarea>
+            </div>
+            <p>Or click to create Braille pattern:</p>
+            <div class="braille-grid">
+                <div class="braille-dot" onclick="toggleBrailleDot(this, 1)"></div>
+                <div class="braille-dot" onclick="toggleBrailleDot(this, 2)"></div>
+                <div class="braille-dot" onclick="toggleBrailleDot(this, 3)"></div>
+                <div class="braille-dot" onclick="toggleBrailleDot(this, 4)"></div>
+                <div class="braille-dot" onclick="toggleBrailleDot(this, 5)"></div>
+                <div class="braille-dot" onclick="toggleBrailleDot(this, 6)"></div>
+            </div>
+            <div class="button-group">
+                <button class="decrypt-btn" onclick="decodeBraille()">Decrypt</button>
+                <button class="encrypt-btn" onclick="encodeBraille()">Encrypt</button>
+            </div>
+            <div class="output-container" id="braille-output"></div>
+            <button class="copy-btn" onclick="copyOutput('braille-output')">Copy Output</button>
+        </section>
+        
+        <!-- Semaphore -->
+        <section class="cipher-section" id="semaphore">
+            <h2>13. Semaphore</h2>
+            <p>A system of conveying information at a distance by means of visual signals with hand-held flags.</p>
+            <div class="input-group">
+                <textarea id="semaphore-input" placeholder="Enter text or semaphore positions (e.g. A=1,4)"></textarea>
+            </div>
+            <div class="button-group">
+                <button class="decrypt-btn" onclick="decodeSemaphore()">Decrypt</button>
+                <button class="encrypt-btn" onclick="encodeSemaphore()">Encrypt</button>
+            </div>
+            <div class="output-container" id="semaphore-output"></div>
+            <button class="copy-btn" onclick="copyOutput('semaphore-output')">Copy Output</button>
+        </section>
+        
+        <!-- Navajo Code -->
+        <section class="cipher-section" id="navajo">
+            <h2>14. Navajo Code</h2>
+            <p>A code used by the Navajo people primarily for the US military during WWII.</p>
+            <div class="input-group">
+                <textarea id="navajo-input" placeholder="Enter text or Navajo code words..."></textarea>
+            </div>
+            <div class="button-group">
+                <button class="decrypt-btn" onclick="decodeNavajo()">Decrypt</button>
+                <button class="encrypt-btn" onclick="encodeNavajo()">Encrypt</button>
+            </div>
+            <div class="output-container" id="navajo-output"></div>
+            <button class="copy-btn" onclick="copyOutput('navajo-output')">Copy Output</button>
+        </section>
+        
+        <!-- Binary Code -->
+        <section class="cipher-section" id="binary">
+            <h2>15. Binary Code</h2>
+            <p>A binary code represents text using a pattern of bits (0s and 1s).</p>
+            <div class="input-group">
+                <textarea id="binary-input" placeholder="Enter text or binary (e.g. 01001000 01100101)"></textarea>
+            </div>
+            <div class="button-group">
+                <button class="decrypt-btn" onclick="decodeBinary()">Decrypt</button>
+                <button class="encrypt-btn" onclick="encodeBinary()">Encrypt</button>
+            </div>
+            <div class="output-container" id="binary-output"></div>
+            <button class="copy-btn" onclick="copyOutput('binary-output')">Copy Output</button>
+        </section>
+        
+        <!-- Enigma Code -->
+        <section class="cipher-section" id="enigma">
+            <h2>16. Enigma Code</h2>
+            <p>The Enigma machine was used by the Germans during WWII to encrypt messages.</p>
+            <div class="input-group">
+                <textarea id="enigma-input" placeholder="Enter text or Enigma encrypted text..."></textarea>
+                <input type="text" id="enigma-rotors" placeholder="Rotor settings (e.g. I,II,III)">
+                <input type="text" id="enigma-plugboard" placeholder="Plugboard pairs (e.g. AB CD EF)">
+            </div>
+            <div class="button-group">
+                <button class="decrypt-btn" onclick="decodeEnigma()">Decrypt</button>
+                <button class="encrypt-btn" onclick="encodeEnigma()">Encrypt</button>
+            </div>
+            <div class="output-container" id="enigma-output"></div>
+            <button class="copy-btn" onclick="copyOutput('enigma-output')">Copy Output</button>
+        </section>
+        
+        <!-- Playfair Cipher -->
+        <section class="cipher-section" id="playfair">
+            <h2>18. Playfair Cipher</h2>
+            <p>A digraph substitution cipher.</p>
+            <div class="input-group">
+                <textarea id="playfair-input" placeholder="Enter text to encode/decode..."></textarea>
+                <input type="text" id="playfair-key" placeholder="Key (e.g. PLAYFAIR)">
+            </div>
+            <div class="button-group">
+                <button class="decrypt-btn" onclick="decodePlayfair()">Decrypt</button>
+                <button class="encrypt-btn" onclick="encodePlayfair()">Encrypt</button>
+            </div>
+            <div class="output-container" id="playfair-output"></div>
+            <button class="copy-btn" onclick="copyOutput('playfair-output')">Copy Output</button>
+        </section>
+        
+        <!-- Pigpen Cipher -->
+        <section class="cipher-section" id="pigpen">
+            <h2>21. Pigpen Cipher</h2>
+            <p>A geometric simple substitution cipher which exchanges letters for symbols.</p>
+            <div class="input-group">
+                <textarea id="pigpen-input" placeholder="Enter text or Pigpen symbols..."></textarea>
+            </div>
+            <p>Or select symbols:</p>
+            <div class="symbol-keyboard" id="pigpen-keyboard"></div>
+            <div class="button-group">
+                <button class="decrypt-btn" onclick="decodePigpen()">Decrypt</button>
+                <button class="encrypt-btn" onclick="encodePigpen()">Encrypt</button>
+            </div>
+            <div class="output-container" id="pigpen-output"></div>
+            <button class="copy-btn" onclick="copyOutput('pigpen-output')">Copy Output</button>
+        </section>
+        
+        <!-- Base64 -->
+        <section class="cipher-section" id="base64">
+            <h2>26. Base64 Encoding</h2>
+            <p>A binary-to-text encoding scheme that represents binary data in an ASCII string format.</p>
+            <div class="input-group">
+                <textarea id="base64-input" placeholder="Enter text or Base64 encoded text..."></textarea>
+            </div>
+            <div class="button-group">
+                <button class="decrypt-btn" onclick="decodeBase64()">Decrypt</button>
+                <button class="encrypt-btn" onclick="encodeBase64()">Encrypt</button>
+            </div>
+            <div class="output-container" id="base64-output"></div>
+            <button class="copy-btn" onclick="copyOutput('base64-output')">Copy Output</button>
+        </section>
+        
+        <!-- ASCII -->
+        <section class="cipher-section" id="ascii">
+            <h2>28. ASCII Code</h2>
+            <p>A character encoding standard for electronic communication.</p>
+            <div class="input-group">
+                <textarea id="ascii-input" placeholder="Enter text or ASCII codes (e.g. 72 101 108 108 111)"></textarea>
+            </div>
+            <div class="button-group">
+                <button class="decrypt-btn" onclick="decodeASCII()">Decrypt</button>
+                <button class="encrypt-btn" onclick="encodeASCII()">Encrypt</button>
+            </div>
+            <div class="output-container" id="ascii-output"></div>
+            <button class="copy-btn" onclick="copyOutput('ascii-output')">Copy Output</button>
+        </section>
+        
+        <!-- Leetspeak -->
+        <section class="cipher-section" id="leetspeak">
+            <h2>32. Leetspeak (1337)</h2>
+            <p>An alternative alphabet for the English language used primarily on the internet.</p>
+            <div class="input-group">
+                <textarea id="leetspeak-input" placeholder="Enter text or leetspeak (e.g. 1337 5P34K)"></textarea>
+            </div>
+            <div class="button-group">
+                <button class="decrypt-btn" onclick="decodeLeetspeak()">Decrypt</button>
+                <button class="encrypt-btn" onclick="encodeLeetspeak()">Encrypt</button>
+            </div>
+            <div class="output-container" id="leetspeak-output"></div>
+            <button class="copy-btn" onclick="copyOutput('leetspeak-output')">Copy Output</button>
+        </section>
+        
+        <!-- Reverse Text -->
+        <section class="cipher-section" id="reverse">
+            <h2>33. Reverse Writing / Mirrored Text</h2>
+            <p>Text that has been written in reverse order.</p>
+            <div class="input-group">
+                <textarea id="reverse-input" placeholder="Enter text to reverse..."></textarea>
+            </div>
+            <div class="button-group">
+                <button class="decrypt-btn" onclick="decodeReverse()">Decrypt</button>
+                <button class="encrypt-btn" onclick="encodeReverse()">Encrypt</button>
+            </div>
+            <div class="output-container" id="reverse-output"></div>
+            <button class="copy-btn" onclick="copyOutput('reverse-output')">Copy Output</button>
+        </section>
+        
+        <!-- Tap Code -->
+        <section class="cipher-section" id="tap-code">
+            <h2>36. Tap Code</h2>
+            <p>A code that uses a series of tap sounds to communicate.</p>
+            <div class="input-group">
+                <textarea id="tapcode-input" placeholder="Enter text or tap code (e.g. 2,3 1,1 3,4)"></textarea>
+            </div>
+            <div class="button-group">
+                <button class="decrypt-btn" onclick="decodeTapCode()">Decrypt</button>
+                <button class="encrypt-btn" onclick="encodeTapCode()">Encrypt</button>
+            </div>
+            <div class="output-container" id="tapcode-output"></div>
+            <button class="copy-btn" onclick="copyOutput('tapcode-output')">Copy Output</button>
+        </section>
+        
+        <!-- Shorthand -->
+        <section class="cipher-section" id="shorthand">
+            <h2>37. Shorthand</h2>
+            <p>An abbreviated symbolic writing method that increases speed of writing.</p>
+            <div class="input-group">
+                <textarea id="shorthand-input" placeholder="Enter text or shorthand symbols..."></textarea>
+            </div>
+            <p>Common Gregg shorthand symbols:</p>
+            <div class="symbol-keyboard" id="shorthand-keyboard"></div>
+            <div class="button-group">
+                <button class="decrypt-btn" onclick="decodeShorthand()">Decrypt</button>
+                <button class="encrypt-btn" onclick="encodeShorthand()">Encrypt</button>
+            </div>
+            <div class="output-container" id="shorthand-output"></div>
+            <button class="copy-btn" onclick="copyOutput('shorthand-output')">Copy Output</button>
+        </section>
+    </main>
 
     <script>
-        document.addEventListener('DOMContentLoaded', function() {
-            // DOM Elements
-            const columnsInput = document.getElementById('columns');
-            const rowsInput = document.getElementById('rows');
-            const colGapInput = document.getElementById('col-gap');
-            const rowGapInput = document.getElementById('row-gap');
-            const applyBtn = document.getElementById('apply-btn');
-            const showCodeBtn = document.getElementById('show-code-btn');
-            const resetBtn = document.getElementById('reset-btn');
-            const gridContainer = document.getElementById('grid-container');
-            const codeOutput = document.getElementById('code-output');
-            const htmlCode = document.getElementById('html-code');
-            const cssCode = document.getElementById('css-code');
+        // Global utility functions
+        function copyOutput(id) {
+            const output = document.getElementById(id);
+            navigator.clipboard.writeText(output.textContent)
+                .then(() => alert('Copied to clipboard!'))
+                .catch(err => console.error('Failed to copy: ', err));
+        }
+        
+        // Search functionality
+        document.getElementById('search').addEventListener('input', function(e) {
+            const searchTerm = e.target.value.toLowerCase();
+            if (searchTerm.length < 2) return;
             
-            // State variables
-            let isDrawing = false;
-            let startCell = null;
-            let currentItem = null;
-            let gridItems = [];
-            let itemCount = 0;
+            const sections = document.querySelectorAll('.cipher-section');
+            let found = false;
             
-            // Initialize the grid
-            createGrid(3, 3);
-            
-            // Event listeners
-            applyBtn.addEventListener('click', function() {
-                const columns = parseInt(columnsInput.value) || 3;
-                const rows = parseInt(rowsInput.value) || 3;
-                createGrid(columns, rows);
-                codeOutput.classList.add('hidden');
+            sections.forEach(section => {
+                const title = section.querySelector('h2').textContent.toLowerCase();
+                if (title.includes(searchTerm)) {
+                    section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    found = true;
+                }
             });
             
-            showCodeBtn.addEventListener('click', generateCode);
+            if (!found) {
+                // Show message or do nothing
+            }
+        });
+        
+        // Typewriter effect
+        function typeWriter(element, text, speed = 50) {
+            let i = 0;
+            element.innerHTML = '';
+            element.classList.add('typewriter');
             
-            resetBtn.addEventListener('click', function() {
-                gridItems.forEach(item => item.element.remove());
-                gridItems = [];
-                itemCount = 0;
-                codeOutput.classList.add('hidden');
-            });
+            function typing() {
+                if (i < text.length) {
+                    element.innerHTML += text.charAt(i);
+                    i++;
+                    setTimeout(typing, speed);
+                } else {
+                    element.classList.remove('typewriter');
+                }
+            }
             
-            // Create grid function
-            function createGrid(columns, rows) {
-                // Clear existing grid
-                gridContainer.innerHTML = '';
-                
-                // Remove existing grid items
-                gridItems.forEach(item => item.element.remove());
-                gridItems = [];
-                itemCount = 0;
-                
-                // Set grid styles
-                gridContainer.style.gridTemplateColumns = `repeat(${columns}, 1fr)`;
-                gridContainer.style.gridTemplateRows = `repeat(${rows}, 1fr)`;
-                gridContainer.style.gap = `${rowGapInput.value}px ${colGapInput.value}px`;
-                
-                // Create grid cells
-                for (let r = 1; r <= rows; r++) {
-                    for (let c = 1; c <= columns; c++) {
-                        const cell = document.createElement('div');
-                        cell.className = 'grid-cell';
-                        cell.dataset.row = r;
-                        cell.dataset.col = c;
-                        
-                        // Add column labels (only for first row)
-                        if (r === 1) {
-                            const colLabel = document.createElement('div');
-                            colLabel.className = 'axis-label col-label';
-                            colLabel.textContent = `${c} (1fr)`;
-                            cell.appendChild(colLabel);
-                        }
-                        
-                        // Add row labels (only for first column)
-                        if (c === 1) {
-                            const rowLabel = document.createElement('div');
-                            rowLabel.className = 'axis-label row-label';
-                            rowLabel.textContent = `${r} (1fr)`;
-                            cell.appendChild(rowLabel);
-                        }
-                        
-                        // Add event listeners for drawing
-                        cell.addEventListener('mousedown', startDrawing);
-                        cell.addEventListener('touchstart', startDrawingTouch);
-                        
-                        cell.addEventListener('mouseover', continueDrawing);
-                        cell.addEventListener('touchmove', continueDrawingTouch);
-                        
-                        cell.addEventListener('mouseup', stopDrawing);
-                        cell.addEventListener('touchend', stopDrawing);
-                        
-                        gridContainer.appendChild(cell);
+            typing();
+        }
+        
+        // 1. Caesar Cipher
+        function caesarCipher(text, shift, encrypt = false) {
+            shift = encrypt ? shift : -shift;
+            let result = '';
+            for (let i = 0; i < text.length; i++) {
+                let char = text[i];
+                if (char.match(/[a-z]/i)) {
+                    const code = text.charCodeAt(i);
+                    if (code >= 65 && code <= 90) {
+                        char = String.fromCharCode(((code - 65 + shift + 26) % 26) + 65);
+                    } else if (code >= 97 && code <= 122) {
+                        char = String.fromCharCode(((code - 97 + shift + 26) % 26) + 97);
+                    }
+                }
+                result += char;
+            }
+            return result;
+        }
+        
+        function decodeCaesar() {
+            const input = document.getElementById('caesar-input').value;
+            const shift = parseInt(document.getElementById('caesar-shift').value) || 3;
+            const output = document.getElementById('caesar-output');
+            const result = caesarCipher(input, shift, false);
+            typeWriter(output, result);
+        }
+        
+        function encodeCaesar() {
+            const input = document.getElementById('caesar-input').value;
+            const shift = parseInt(document.getElementById('caesar-shift').value) || 3;
+            const output = document.getElementById('caesar-output');
+            const result = caesarCipher(input, shift, true);
+            typeWriter(output, result);
+        }
+        
+        // 2. Vigenère Cipher
+        function vigenereCipher(text, key, encrypt = false) {
+            key = key.toUpperCase();
+            if (!key) return 'Please enter a key';
+            
+            let result = '';
+            let keyIndex = 0;
+            
+            for (let i = 0; i < text.length; i++) {
+                const char = text[i].toUpperCase();
+                if (char.match(/[A-Z]/)) {
+                    const keyChar = key[keyIndex % key.length];
+                    const shift = keyChar.charCodeAt(0) - 65;
+                    const operation = encrypt ? shift : -shift;
+                    
+                    let processedChar = String.fromCharCode(((char.charCodeAt(0) - 65 + operation + 26) % 26 + 65);
+                    result += processedChar;
+                    keyIndex++;
+                } else {
+                    result += char;
+                }
+            }
+            return result;
+        }
+        
+        function decodeVigenere() {
+            const input = document.getElementById('vigenere-input').value;
+            const key = document.getElementById('vigenere-key').value;
+            const output = document.getElementById('vigenere-output');
+            const result = vigenereCipher(input, key, false);
+            typeWriter(output, result);
+        }
+        
+        function encodeVigenere() {
+            const input = document.getElementById('vigenere-input').value;
+            const key = document.getElementById('vigenere-key').value;
+            const output = document.getElementById('vigenere-output');
+            const result = vigenereCipher(input, key, true);
+            typeWriter(output, result);
+        }
+        
+        // 3. Atbash Cipher
+        function atbashCipher(text) {
+            let result = '';
+            for (let i = 0; i < text.length; i++) {
+                let char = text[i];
+                if (char.match(/[a-z]/i)) {
+                    const code = text.charCodeAt(i);
+                    if (code >= 65 && code <= 90) {
+                        char = String.fromCharCode(90 - (code - 65));
+                    } else if (code >= 97 && code <= 122) {
+                        char = String.fromCharCode(122 - (code - 97));
+                    }
+                }
+                result += char;
+            }
+            return result;
+        }
+        
+        function decodeAtbash() {
+            const input = document.getElementById('atbash-input').value;
+            const output = document.getElementById('atbash-output');
+            const result = atbashCipher(input);
+            typeWriter(output, result);
+        }
+        
+        function encodeAtbash() {
+            decodeAtbash(); // Atbash is its own inverse
+        }
+        
+        // 4. ROT13
+        function rot13Cipher(text) {
+            return caesarCipher(text, 13, true); // ROT13 is a Caesar cipher with shift 13
+        }
+        
+        function decodeROT13() {
+            const input = document.getElementById('rot13-input').value;
+            const output = document.getElementById('rot13-output');
+            const result = rot13Cipher(input);
+            typeWriter(output, result);
+        }
+        
+        function encodeROT13() {
+            decodeROT13(); // ROT13 is its own inverse
+        }
+        
+        // 5. Morse Code
+        const morseCode = {
+            '.-': 'A', '-...': 'B', '-.-.': 'C', '-..': 'D', '.': 'E',
+            '..-.': 'F', '--.': 'G', '....': 'H', '..': 'I', '.---': 'J',
+            '-.-': 'K', '.-..': 'L', '--': 'M', '-.': 'N', '---': 'O',
+            '.--.': 'P', '--.-': 'Q', '.-.': 'R', '...': 'S', '-': 'T',
+            '..-': 'U', '...-': 'V', '.--': 'W', '-..-': 'X', '-.--': 'Y',
+            '--..': 'Z', '.----': '1', '..---': '2', '...--': '3', '....-': '4',
+            '.....': '5', '-....': '6', '--...': '7', '---..': '8', '----.': '9',
+            '-----': '0', '--..--': ',', '.-.-.-': '.', '..--..': '?', '-..-.': '/',
+            '-....-': '-', '-.--.': '(', '-.--.-': ')', '/': ' '
+        };
+        
+        const reverseMorseCode = {};
+        for (const [key, value] of Object.entries(morseCode)) {
+            reverseMorseCode[value] = key;
+        }
+        
+        function decodeMorse() {
+            const input = document.getElementById('morse-input').value.trim();
+            const output = document.getElementById('morse-output');
+            
+            const words = input.split('   ');
+            let result = '';
+            
+            for (let word of words) {
+                const letters = word.split(' ');
+                for (let letter of letters) {
+                    if (morseCode[letter]) {
+                        result += morseCode[letter];
+                    }
+                }
+                result += ' ';
+            }
+            
+            typeWriter(output, result.trim());
+        }
+        
+        function encodeMorse() {
+            const input = document.getElementById('morse-input').value.toUpperCase();
+            const output = document.getElementById('morse-output');
+            
+            let result = '';
+            for (let char of input) {
+                if (char === ' ') {
+                    result += '/ ';
+                } else if (reverseMorseCode[char]) {
+                    result += reverseMorseCode[char] + ' ';
+                }
+            }
+            
+            typeWriter(output, result.trim());
+        }
+        
+        // 12. Braille
+        const brailleMap = {
+            '100000': 'A', '101000': 'B', '110000': 'C', '110100': 'D', '100100': 'E',
+            '111000': 'F', '111100': 'G', '101100': 'H', '011000': 'I', '011100': 'J',
+            '100010': 'K', '101010': 'L', '110010': 'M', '110110': 'N', '100110': 'O',
+            '111010': 'P', '111110': 'Q', '101110': 'R', '011010': 'S', '011110': 'T',
+            '100011': 'U', '101011': 'V', '011101': 'W', '110011': 'X', '110111': 'Y',
+            '100111': 'Z', '000000': ' '
+        };
+        
+        const reverseBrailleMap = {};
+        for (const [key, value] of Object.entries(brailleMap)) {
+            reverseBrailleMap[value] = key;
+        }
+        
+        let brailleDots = [0, 0, 0, 0, 0, 0];
+        
+        function toggleBrailleDot(element, position) {
+            element.classList.toggle('active');
+            brailleDots[position - 1] = element.classList.contains('active') ? 1 : 0;
+            document.getElementById('braille-input').value = brailleDots.join('');
+        }
+        
+        function decodeBraille() {
+            const input = document.getElementById('braille-input').value;
+            const output = document.getElementById('braille-output');
+            
+            if (input.length === 6 && /^[01]+$/.test(input)) {
+                output.textContent = brailleMap[input] || 'Unknown character';
+            } else {
+                let result = '';
+                const brailleChars = input.match(/.{6}/g) || [];
+                for (const code of brailleChars) {
+                    result += brailleMap[code] || '';
+                }
+                typeWriter(output, result);
+            }
+        }
+        
+        function encodeBraille() {
+            const input = document.getElementById('braille-input').value.toUpperCase();
+            const output = document.getElementById('braille-output');
+            
+            let result = '';
+            for (const char of input) {
+                if (reverseBrailleMap[char]) {
+                    result += reverseBrailleMap[char] + ' ';
+                } else if (char === ' ') {
+                    result += '000000 ';
+                }
+            }
+            
+            typeWriter(output, result.trim());
+        }
+        
+        // 21. Pigpen Cipher
+        const pigpenMap = {
+            'A': '⎕', 'B': '⌽', 'C': '⧄', 'D': '⧅', 'E': '△', 'F': '▽', 'G': '◸', 'H': '◹', 'I': '◺',
+            'J': '◿', 'K': '⬠', 'L': '⬡', 'M': '⎔', 'N': '⍟', 'O': '⌾', 'P': '⍎', 'Q': '⍍', 'R': '⍋',
+            'S': '⍊', 'T': '⍌', 'U': '⍉', 'V': '⍈', 'W': '⍇', 'X': '⍆', 'Y': '⍅', 'Z': '⍄'
+        };
+        
+        const pigpenDecodeMap = {};
+        for (const [key, value] of Object.entries(pigpenMap)) {
+            pigpenDecodeMap[value] = key;
+        }
+        
+        function decodePigpen() {
+            const input = document.getElementById('pigpen-input').value;
+            const output = document.getElementById('pigpen-output');
+            
+            let result = '';
+            for (const char of input) {
+                result += pigpenDecodeMap[char] || char;
+            }
+            
+            typeWriter(output, result);
+        }
+        
+        function encodePigpen() {
+            const input = document.getElementById('pigpen-input').value.toUpperCase();
+            const output = document.getElementById('pigpen-output');
+            
+            let result = '';
+            for (const char of input) {
+                if (char >= 'A' && char <= 'Z') {
+                    result += pigpenMap[char] || char;
+                } else {
+                    result += char;
+                }
+            }
+            
+            typeWriter(output, result);
+        }
+        
+        // Initialize Pigpen keyboard
+        function initPigpenKeyboard() {
+            const keyboard = document.getElementById('pigpen-keyboard');
+            for (const [letter, symbol] of Object.entries(pigpenMap)) {
+                const btn = document.createElement('button');
+                btn.className = 'symbol-btn';
+                btn.textContent = symbol;
+                btn.title = letter;
+                btn.onclick = () => {
+                    document.getElementById('pigpen-input').value += symbol;
+                };
+                keyboard.appendChild(btn);
+            }
+        }
+        
+        // 26. Base64
+        function decodeBase64() {
+            const input = document.getElementById('base64-input').value;
+            const output = document.getElementById('base64-output');
+            
+            try {
+                const decoded = atob(input);
+                typeWriter(output, decoded);
+            } catch (e) {
+                output.textContent = 'Invalid Base64 input';
+            }
+        }
+        
+        function encodeBase64() {
+            const input = document.getElementById('base64-input').value;
+            const output = document.getElementById('base64-output');
+            
+            try {
+                const encoded = btoa(input);
+                typeWriter(output, encoded);
+            } catch (e) {
+                output.textContent = 'Error encoding to Base64';
+            }
+        }
+        
+        // 28. ASCII
+        function decodeASCII() {
+            const input = document.getElementById('ascii-input').value;
+            const output = document.getElementById('ascii-output');
+            
+            const codes = input.split(/\s+/);
+            let result = '';
+            
+            for (const code of codes) {
+                if (/^\d+$/.test(code)) {
+                    const num = parseInt(code);
+                    if (num >= 0 && num <= 255) {
+                        result += String.fromCharCode(num);
                     }
                 }
             }
             
-            // Drawing functions
-            function startDrawing(e) {
-                if (itemCount >= 10) return;
-                
-                e.preventDefault();
-                isDrawing = true;
-                const cell = e.target.closest('.grid-cell');
-                startCell = cell;
-                
-                createGridItem(cell);
+            typeWriter(output, result);
+        }
+        
+        function encodeASCII() {
+            const input = document.getElementById('ascii-input').value;
+            const output = document.getElementById('ascii-output');
+            
+            let result = '';
+            for (let i = 0; i < input.length; i++) {
+                result += input.charCodeAt(i) + ' ';
             }
             
-            function startDrawingTouch(e) {
-                if (itemCount >= 10) return;
-                
-                e.preventDefault();
-                isDrawing = true;
-                const touch = e.touches[0];
-                const cell = document.elementFromPoint(touch.clientX, touch.clientY).closest('.grid-cell');
-                startCell = cell;
-                
-                createGridItem(cell);
+            typeWriter(output, result.trim());
+        }
+        
+        // 32. Leetspeak
+        const leetMap = {
+            '0': 'O', '1': 'I', '2': 'Z', '3': 'E', '4': 'A',
+            '5': 'S', '6': 'G', '7': 'T', '8': 'B', '9': 'P',
+            '@': 'A', '!': 'I', '$': 'S', '+': 'T', '#': 'H',
+            '<': 'C', '[': 'C', ']': 'C', '(': 'C', ')': 'C',
+            '|': 'I', '\\': '/', '/': '\\', '^': 'A', '&': 'A'
+        };
+        
+        const reverseLeetMap = {};
+        for (const [key, value] of Object.entries(leetMap)) {
+            if (!reverseLeetMap[value]) {
+                reverseLeetMap[value] = key;
+            }
+        }
+        
+        function decodeLeetspeak() {
+            const input = document.getElementById('leetspeak-input').value;
+            const output = document.getElementById('leetspeak-output');
+            
+            let result = '';
+            for (const char of input) {
+                const upperChar = char.toUpperCase();
+                result += leetMap[upperChar] || char;
             }
             
-            function createGridItem(cell) {
-                if (!cell) return;
-                
-                itemCount++;
-                const item = document.createElement('div');
-                item.className = `grid-item color-${(itemCount % 10) || 10}`;
-                
-                const itemNumber = document.createElement('div');
-                itemNumber.className = 'grid-item-number';
-                itemNumber.textContent = `div ${itemCount}`;
-                
-                const closeBtn = document.createElement('div');
-                closeBtn.className = 'grid-item-close';
-                closeBtn.textContent = '×';
-                closeBtn.addEventListener('click', function(e) {
-                    e.stopPropagation();
-                    item.remove();
-                    gridItems = gridItems.filter(i => i.element !== item);
-                    itemCount--;
-                });
-                
-                item.appendChild(itemNumber);
-                item.appendChild(closeBtn);
-                
-                gridContainer.appendChild(item);
-                
-                currentItem = item;
-                
-                // Set initial position
-                const col = parseInt(cell.dataset.col);
-                const row = parseInt(cell.dataset.row);
-                
-                updateItemPosition(item, row, col, row, col);
+            typeWriter(output, result);
+        }
+        
+        function encodeLeetspeak() {
+            const input = document.getElementById('leetspeak-input').value.toUpperCase();
+            const output = document.getElementById('leetspeak-output');
+            
+            let result = '';
+            for (const char of input) {
+                result += reverseLeetMap[char] || char;
             }
             
-            function continueDrawing(e) {
-                if (!isDrawing || !currentItem) return;
-                
-                e.preventDefault();
-                const cell = e.target.closest('.grid-cell');
-                if (!cell) return;
-                
-                updateCurrentItem(cell);
-            }
+            typeWriter(output, result);
+        }
+        
+        // 33. Reverse Text
+        function decodeReverse() {
+            const input = document.getElementById('reverse-input').value;
+            const output = document.getElementById('reverse-output');
             
-            function continueDrawingTouch(e) {
-                if (!isDrawing || !currentItem) return;
-                
-                e.preventDefault();
-                const touch = e.touches[0];
-                const cell = document.elementFromPoint(touch.clientX, touch.clientY).closest('.grid-cell');
-                if (!cell) return;
-                
-                updateCurrentItem(cell);
-            }
+            const result = input.split('').reverse().join('');
+            typeWriter(output, result);
+        }
+        
+        function encodeReverse() {
+            decodeReverse(); // Reversing is its own inverse
+        }
+        
+        // 36. Tap Code
+        const tapCodeMap = {
+            '11': 'A', '12': 'B', '13': 'C', '14': 'D', '15': 'E',
+            '21': 'F', '22': 'G', '23': 'H', '24': 'I', '25': 'K',
+            '31': 'L', '32': 'M', '33': 'N', '34': 'O', '35': 'P',
+            '41': 'Q', '42': 'R', '43': 'S', '44': 'T', '45': 'U',
+            '51': 'V', '52': 'W', '53': 'X', '54': 'Y', '55': 'Z'
+        };
+        
+        const reverseTapCodeMap = {};
+        for (const [key, value] of Object.entries(tapCodeMap)) {
+            reverseTapCodeMap[value] = key;
+        }
+        
+        function decodeTapCode() {
+            const input = document.getElementById('tapcode-input').value;
+            const output = document.getElementById('tapcode-output');
             
-            function updateCurrentItem(cell) {
-                const startCol = parseInt(startCell.dataset.col);
-                const startRow = parseInt(startCell.dataset.row);
-                const currentCol = parseInt(cell.dataset.col);
-                const currentRow = parseInt(cell.dataset.row);
-                
-                const rowStart = Math.min(startRow, currentRow);
-                const rowEnd = Math.max(startRow, currentRow);
-                const colStart = Math.min(startCol, currentCol);
-                const colEnd = Math.max(startCol, currentCol);
-                
-                updateItemPosition(currentItem, rowStart, colStart, rowEnd, colEnd);
-            }
+            const pairs = input.split(/\s+/);
+            let result = '';
             
-            function updateItemPosition(item, rowStart, colStart, rowEnd, colEnd) {
-                // Calculate position based on grid gaps
-                const colGap = parseInt(colGapInput.value);
-                const rowGap = parseInt(rowGapInput.value);
-                
-                const cellWidth = (gridContainer.offsetWidth - (colGap * (parseInt(columnsInput.value) - 1))) / parseInt(columnsInput.value);
-                const cellHeight = (gridContainer.offsetHeight - (rowGap * (parseInt(rowsInput.value) - 1))) / parseInt(rowsInput.value);
-                
-                const left = (colStart - 1) * (cellWidth + colGap);
-                const top = (rowStart - 1) * (cellHeight + rowGap);
-                const width = (colEnd - colStart + 1) * cellWidth + (colEnd - colStart) * colGap;
-                const height = (rowEnd - rowStart + 1) * cellHeight + (rowEnd - rowStart) * rowGap;
-                
-                item.style.left = `${left}px`;
-                item.style.top = `${top}px`;
-                item.style.width = `${width}px`;
-                item.style.height = `${height}px`;
-                
-                // Store position data
-                item.dataset.rowStart = rowStart;
-                item.dataset.colStart = colStart;
-                item.dataset.rowEnd = rowEnd + 1; // grid-area uses end line, not cell index
-                item.dataset.colEnd = colEnd + 1; // grid-area uses end line, not cell index
-            }
-            
-            function stopDrawing() {
-                if (!isDrawing || !currentItem) return;
-                
-                isDrawing = false;
-                
-                // Save the item to our array
-                gridItems.push({
-                    element: currentItem,
-                    rowStart: parseInt(currentItem.dataset.rowStart),
-                    colStart: parseInt(currentItem.dataset.colStart),
-                    rowEnd: parseInt(currentItem.dataset.rowEnd),
-                    colEnd: parseInt(currentItem.dataset.colEnd)
-                });
-                
-                currentItem = null;
-                startCell = null;
-            }
-            
-            // Code generation
-            function generateCode() {
-                if (gridItems.length === 0) {
-                    alert('Please create at least one grid item first.');
-                    return;
+            for (const pair of pairs) {
+                if (pair.includes(',')) {
+                    const cleanPair = pair.replace(/\D/g, '');
+                    if (cleanPair.length === 2) {
+                        result += tapCodeMap[cleanPair] || '';
+                    }
                 }
-                
-                // Generate HTML code
-                let html = '&lt;div class="grid-container"&gt;\n';
-                for (let i = 1; i <= itemCount; i++) {
-                    html += `  &lt;div class="div${i}"&gt;&lt;/div&gt;\n`;
-                }
-                html += '&lt;/div&gt;';
-                
-                htmlCode.innerHTML = html;
-                
-                // Generate CSS code
-                let css = `.grid-container {\n  display: grid;\n  grid-template-columns: repeat(${columnsInput.value}, 1fr);\n  grid-template-rows: repeat(${rowsInput.value}, 1fr);\n  gap: ${rowGapInput.value}px ${colGapInput.value}px;\n}\n\n`;
-                
-                gridItems.forEach((item, index) => {
-                    css += `.div${index + 1} {\n  grid-area: ${item.rowStart} / ${item.colStart} / ${item.rowEnd} / ${item.colEnd};\n}\n\n`;
-                });
-                
-                cssCode.textContent = css;
-                
-                // Show the code output
-                codeOutput.classList.remove('hidden');
             }
-        });
+            
+            typeWriter(output, result);
+        }
+        
+        function encodeTapCode() {
+            const input = document.getElementById('tapcode-input').value.toUpperCase();
+            const output = document.getElementById('tapcode-output');
+            
+            let result = '';
+            for (const char of input) {
+                if (char >= 'A' && char <= 'Z' && char !== 'J') {
+                    const code = reverseTapCodeMap[char];
+                    if (code) {
+                        result += code[0] + ',' + code[1] + ' ';
+                    }
+                } else if (char === ' ') {
+                    result += ' ';
+                }
+            }
+            
+            typeWriter(output, result.trim());
+        }
+        
+        // 37. Shorthand
+        const shorthandMap = {
+            'A': '⏝', 'B': '⏞', 'C': '⏟', 'D': '⏠', 'E': '⏡',
+            'F': '⏢', 'G': '⏣', 'H': '⏤', 'I': '⏥', 'J': '⏦',
+            'K': '⏧', 'L': '⏨', 'M': '⏩', 'N': '⏪', 'O': '⏫',
+            'P': '⏬', 'Q': '⏭', 'R': '⏮', 'S': '⏯', 'T': '⏰',
+            'U': '⏱', 'V': '⏲', 'W': '⏳', 'X': '⏴', 'Y': '⏵', 'Z': '⏶'
+        };
+        
+        const shorthandDecodeMap = {};
+        for (const [key, value] of Object.entries(shorthandMap)) {
+            shorthandDecodeMap[value] = key;
+        }
+        
+        function decodeShorthand() {
+            const input = document.getElementById('shorthand-input').value;
+            const output = document.getElementById('shorthand-output');
+            
+            let result = '';
+            for (const char of input) {
+                result += shorthandDecodeMap[char] || char;
+            }
+            
+            typeWriter(output, result);
+        }
+        
+        function encodeShorthand() {
+            const input = document.getElementById('shorthand-input').value.toUpperCase();
+            const output = document.getElementById('shorthand-output');
+            
+            let result = '';
+            for (const char of input) {
+                if (char >= 'A' && char <= 'Z') {
+                    result += shorthandMap[char] || char;
+                } else {
+                    result += char;
+                }
+            }
+            
+            typeWriter(output, result);
+        }
+        
+        // Initialize shorthand keyboard
+        function initShorthandKeyboard() {
+            const keyboard = document.getElementById('shorthand-keyboard');
+            for (const [letter, symbol] of Object.entries(shorthandMap)) {
+                const btn = document.createElement('button');
+                btn.className = 'symbol-btn';
+                btn.textContent = symbol;
+                btn.title = letter;
+                btn.onclick = () => {
+                    document.getElementById('shorthand-input').value += symbol;
+                };
+                keyboard.appendChild(btn);
+            }
+        }
+        
+        // Initialize on page load
+        window.onload = function() {
+            initPigpenKeyboard();
+            initShorthandKeyboard();
+        };
     </script>
 </body>
 </html>
